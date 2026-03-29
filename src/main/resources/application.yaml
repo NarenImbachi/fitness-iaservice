@@ -1,12 +1,24 @@
 spring:
   application:
     name: iaservice
-
   data:
       mongodb:
         #uri: ${MONGODB_URI:mongodb://localhost:27017/fitnessactivity}
         uri: ${MONGODB_URI:mongodb://root:root@localhost:27017/?authSource=admin}
         database: fitnessrecommendation
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+rabbitmq:
+    exchange: 
+      name: fitness.exchange
+    queue:
+      name: activity.queue
+    routing:
+      key: activity.tracking
 
 eureka:
   client:
