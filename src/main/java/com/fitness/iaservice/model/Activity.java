@@ -9,6 +9,7 @@ import lombok.Data;
 public class Activity{
     private String id;
     private String userId;
+    private String type; // e.g., Running, Cycling, Swimming
     private int duration; // in minutes
     private int caloriesBurned;
     private LocalDateTime startTime;

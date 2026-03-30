@@ -11,11 +11,13 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class AcrtivityMessageListener {
+public class ActivityMessageListener {
+
+    private final ActivityAIService activityAIService;
 
     @RabbitListener(queues = "activity.queue")
     public void procesosActivityMessage(Activity activity) {
-        log.info("Received activity for processing: {}", activity);
-        // Aquí puedes agregar la lógica para procesar el mensaje recibido
+        log.info("Received activity for processing: {}", activity.getId());
+        log.info("Generated recommendation: {}", activityAIService.generateRecommendation(activity));
     }
 }
