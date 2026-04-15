@@ -8,18 +8,21 @@ Este servicio opera de forma asíncrona, consumiendo eventos de actividad físic
 
 ## Tabla de Contenidos
 
-- [Primeros Pasos](#primeros-pasos)
-  - [Prerrequisitos](#prerrequisitos)
-- [Estructura del Proyecto](#estructura-del-proyecto)
-- [Configuración](#configuración)
-  - [Configuración Local](#configuración-local)
-  - [Configuración Centralizada](#configuración-centralizada)
-- [Base de Datos](#base-de-datos)
-- [API Endpoints](#api-endpoints)
-- [Comunicación Asíncrona](#comunicación-asíncrona)
-- [Modelos de Dominio](#modelos-de-dominio)
-- [Servicios](#servicios)
-- [Cómo Ejecutar el Servicio](#cómo-ejecutar-el-servicio)
+- [Microservicio de IA para Fitness (iaservice)](#microservicio-de-ia-para-fitness-iaservice)
+  - [Descripción General](#descripción-general)
+  - [Tabla de Contenidos](#tabla-de-contenidos)
+  - [Primeros Pasos](#primeros-pasos)
+    - [Prerrequisitos](#prerrequisitos)
+  - [Estructura del Proyecto](#estructura-del-proyecto)
+  - [Configuración](#configuración)
+    - [Configuración Local (`application.yaml`)](#configuración-local-applicationyaml)
+    - [Configuración Centralizada (`iaservice.yaml` en Config Server)](#configuración-centralizada-iaserviceyaml-en-config-server)
+  - [Base de Datos](#base-de-datos)
+  - [API Endpoints](#api-endpoints)
+  - [Comunicación Asíncrona](#comunicación-asíncrona)
+  - [Modelos de Dominio](#modelos-de-dominio)
+  - [Servicios](#servicios)
+  - [Cómo Ejecutar el Servicio](#cómo-ejecutar-el-servicio)
 
 ## Primeros Pasos
 
