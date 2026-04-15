@@ -45,8 +45,9 @@ public class ActivityAIService {
                 .path("text");
 
             String jsonContent = textNode.asText()
-                .replaceAll("'''json\\n", "")
-                .replaceAll("\\n'''", "");
+                .replaceAll("```json", "")
+                .replaceAll("```", "")
+                .trim();
 
             //log.info("PARSED RESPONSE FROM AI: {}", jsonContent);
             JsonNode analysisJson = mapper.readTree(jsonContent);
@@ -55,10 +56,10 @@ public class ActivityAIService {
             JsonNode analysisNode = analysisJson.path("analysis");
 
             StringBuilder fullAnalysis = new StringBuilder();
-            addAnalysisSection(fullAnalysis, analysisNode, "overall", "Overall:");
-            addAnalysisSection(fullAnalysis, analysisNode, "pace", "Pace:");
-            addAnalysisSection(fullAnalysis, analysisNode, "heartRate", "Heart Rate:");
-            addAnalysisSection(fullAnalysis, analysisNode, "caloriesBurned", "Calories Burned:");
+            addAnalysisSection(fullAnalysis, analysisNode, "overall", "General:");
+            addAnalysisSection(fullAnalysis, analysisNode, "pace", "Ritmo:");
+            addAnalysisSection(fullAnalysis, analysisNode, "heartRate", "Frecuencia Cardíaca:");
+            addAnalysisSection(fullAnalysis, analysisNode, "caloriesBurned", "Calorías Quemadas:");
 
             List<String> improvements = extractImprovements(analysisJson.path("improvements"));
 
@@ -104,7 +105,7 @@ public class ActivityAIService {
         }
 
         return safetyPoints.isEmpty() ? 
-            List.of("No specific safety guidelines identified.") : safetyPoints;
+            List.of("No se identificaron puntos de seguridad específicos.") : safetyPoints;
     }
 
     private List<String> extractSuggestions(JsonNode suggestionsNode) {
@@ -120,7 +121,7 @@ public class ActivityAIService {
         }
 
         return suggestionList.isEmpty() ? 
-            List.of("No specific suggestions identified.") : suggestionList;
+            List.of("No se identificaron sugerencias específicas.") : suggestionList;
     }
 
     private List<String> extractImprovements(JsonNode improvementsNode) {
@@ -136,7 +137,7 @@ public class ActivityAIService {
         }
 
         return improvementList.isEmpty() ? 
-            List.of("No specific improvements identified.") : improvementList;
+            List.of("No se identificaron mejoras específicas.") : improvementList;
     }
 
     private void addAnalysisSection(StringBuilder fullAnalysis, JsonNode analysisNode, String key, String prefix) {
@@ -152,41 +153,40 @@ public class ActivityAIService {
     private String createPromtForActivity(Activity activity) {
         return String
                 .format("""
-                        Analize this fitness activity and provide deiled recommendations in the following in the following EXACT JSON format:
+                        Analiza esta actividad física y proporciona recomendaciones detalladas en el siguiente formato JSON EXACTO:
                         {
                             "analysis":{
-                                "overall": "overall analysis here",
-                                "pace": "pace analysis here",
-                                "heartRate": "heart rate analysis here",
-                                "caloriesBurned": "calories burned analysis here"
+                                "overall": "analisis general aqui",
+                                "pace": "analisis de ritmo aqui",
+                                "heartRate": "analisis de frecuencia cardíaca aqui",
+                                "caloriesBurned": "analisis de calorías quemadas aqui"
                             }
                         },
                         "improvements": [
                             {
-                                "area": "area name",
-                                "recommendation": "Detailed recommendation"
+                                "area": "nombre de area",
+                                "recommendation": "Recomendación detallada"
                             }
                         ],
                         "suggestions": [
                             {
-                                "workout": "workout name",
-                                "description": "detailed description of the workout"
+                                "workout": "nombre del entrenamiento",
+                                "description": "descripción detallada del entrenamiento"
                             }
                         ],
                         safety:[
-                            "Safety point 1",
-                            "Safety point 2"
+                            "Punto de seguridad 1",
+                            "Punto de seguridad 2"
                         ]
                         }
 
-                        Analyze this activity:
+                        Analiza esta actividad:
                         Activity Type: %s
                         Duration: %d minutes
                         Calories Burned: %d
                         Additional Metrics: %s
 
-                        Provide detailed analysis focusing on performance, improvements, next workout suggestions, and safety guidelines.
-                        Ensure the response follows the EXACT JSON format show abone.
+                        Proporciona un análisis detallado centrado en el rendimiento, mejoras, sugerencias para el próximo entrenamiento y pautas de seguridad. Asegúrate de que la respuesta siga el formato JSON EXACTO que se muestra arriba.
                         """,
                     
                     activity.getType(), 
